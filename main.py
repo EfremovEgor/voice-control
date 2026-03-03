@@ -1,3 +1,4 @@
+from codeop import CommandCompiler
 import os
 import queue
 import sounddevice as sd
@@ -13,7 +14,7 @@ PORT = 4000
 MODEL_PATH = "vosk-model-small-ru-0.22"
 SAMPLE_RATE = 16000
 WAKE_WORD = "эр два дэ два"
-COMMANDS = ["вперед", "назад", "привет", "пока", "стоп", "проверка"]
+COMMANDS = ["вперед", "привет", "остановись", "лицо", "суета", "стоп"]
 
 
 GRAMMAR = json.dumps([WAKE_WORD] + COMMANDS + ["[unk]"], ensure_ascii=False)
@@ -50,7 +51,8 @@ def callback(indata, frames, time, status):
 
 
 def execute_action(cmd):
-    print(f"!!! ИСПОЛНЯЮ КОМАНДУ: {cmd.upper()} !!!")
+    print(f"[INFO] Исполняю команду: {cmd.upper()}")
+    COMMAND_ACTIONS[cmd]()
 
 
 model = Model(MODEL_PATH)
