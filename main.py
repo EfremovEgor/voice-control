@@ -30,7 +30,7 @@ def send_data(data):
 
 def say(data, message=None):
     def wrapper():
-        message = message if message is not None else data
+        send_data(data)
         print(f"[INFO] {message}")
 
     return wrapper
